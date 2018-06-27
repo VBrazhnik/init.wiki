@@ -67,8 +67,59 @@ _Explanation_
 
 _Explanation_
 
+`man netstat`:
 
+> `-n` — Show network addresses as numbers (normally netstat interprets addresses and attempts to display them symbolically).
+
+> `-r` — Show the routing tables.
+
+Format of network addresses is not important in current task. But `netstat` command works slowly without `-n` flag.
 
 `grep default` prints lines which contain 'default'.
 
 `awk '{print $2}'` prints only second column from the input field.
+
+### 05. Identify the IP address of the DNS that responds to the following url: slash16.org.
+
+**Answer**
+
+`nslookup slash16.org | grep 'Server' | awk '{print $2}'`
+
+_Explanation_
+
+Result of execution command `nslookup slash16.org`:
+
+```
+Server:		10.51.1.253
+Address:	10.51.1.253#53
+
+Non-authoritative answer:
+Name:	slash16.org
+Address: 52.84.197.107
+Name:	slash16.org
+Address: 52.84.197.10
+Name:	slash16.org
+Address: 52.84.197.139
+Name:	slash16.org
+Address: 52.84.197.41
+```
+
+The first line contains the IP address of the DNS that responded.
+
+We need to get IP address only, so we also use these commands:
+
+`grep 'Server'` prints lines which contain 'Server'.
+
+`awk '{print $2}'` prints only second column from the input field.
+
+### 06. Get the complete path of the file that contains the IP address of the DNS server you’re using.
+
+**Answer**
+
+`/etc/resolv.conf`
+
+### 07. Query an external DNS server on the slash16.org domain name (ie. : google 8.8.8.8)
+
+**Answer**
+
+`nslookup slash16.org 8.8.8.8`
