@@ -203,6 +203,35 @@ _Explanation_
 
 ### 11. Use the output of the previous command to find the name and IP address of the device that makes the link between you (local network) and the outside world.
 
+**Answer**
+
+The name and IP address of the device is `178.214.196.33`.
+
+_Explanation_
+
+Result of executions `traceroute slash16.org`:
+
+```
+traceroute: Warning: slash16.org has multiple addresses; using 52.84.197.139
+traceroute to slash16.org (52.84.197.139), 64 hops max, 52 byte packets
+ 1  178.214.196.33 (178.214.196.33)  0.816 ms  0.707 ms  0.602 ms
+ 2  v34.sh2.kv.wnet.ua (217.20.183.34)  0.646 ms  0.595 ms  0.577 ms
+ 3  ae1.hostlviv.lv.wnet.ua (217.20.162.25)  17.163 ms  8.142 ms  7.237 ms
+ 4  amazon.plix.pl (195.182.218.5)  13.563 ms  14.080 ms  13.211 ms
+ 5  52.93.18.22 (52.93.18.22)  23.210 ms
+    52.93.18.102 (52.93.18.102)  14.561 ms
+    52.93.18.38 (52.93.18.38)  19.636 ms
+ 6  52.93.18.161 (52.93.18.161)  15.683 ms
+    52.93.18.167 (52.93.18.167)  14.371 ms
+    52.93.18.173 (52.93.18.173)  14.028 ms
+ 7  * * *
+ 8  * * *
+ 9  * * *
+10  * * *
+11  * * *
+12  server-52-84-197-139.waw50.r.cloudfront.net (52.84.197.139)  13.353 ms  13.248 ms  14.632 ms
+```
+
 ### 12. Check that the server with the 10.51.1.253 IP address is reachable from your computer.
 
 **Answer**
