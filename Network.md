@@ -118,8 +118,74 @@ We need to get IP address only, so we also use these commands:
 
 `/etc/resolv.conf`
 
-### 07. Query an external DNS server on the slash16.org domain name (ie. : google 8.8.8.8)
+### 07. Query an external DNS server on the slash16.org domain name (ie. : google 8.8.8.8).
 
 **Answer**
 
 `nslookup slash16.org 8.8.8.8`
+
+_Explanation_
+
+`man nslookup`:
+
+> `host [server]` — Look up information for host using the current default server or using server, if specified.
+
+### 08. Find the provider of slash16.org.
+
+**Answer**
+
+At first we need to find out IP address of slash16.org.
+
+`host slash16.org` or `nslookup slash16.org` can provide this information to us.
+
+Result of execution `host slash16.org`:
+
+```
+slash16.org has address 52.84.197.10
+slash16.org has address 52.84.197.41
+slash16.org has address 52.84.197.107
+slash16.org has address 52.84.197.139
+slash16.org mail is handled by 1 aspmx.l.google.com.
+slash16.org mail is handled by 10 alt4.aspmx.l.google.com.
+slash16.org mail is handled by 5 alt1.aspmx.l.google.com.
+slash16.org mail is handled by 10 alt3.aspmx.l.google.com.
+slash16.org mail is handled by 5 alt2.aspmx.l.google.com.
+```
+
+Result of execution `nslookup slash16.org`:
+
+```
+Server:		10.51.1.253
+Address:	10.51.1.253#53
+
+Non-authoritative answer:
+Name:	slash16.org
+Address: 52.84.197.139
+Name:	slash16.org
+Address: 52.84.197.41
+Name:	slash16.org
+Address: 52.84.197.107
+Name:	slash16.org
+Address: 52.84.197.10
+```
+
+We can use `whois 52.84.197.41` in Terminal to find out the provider by IP address.
+
+And also we can use online service [ipinfo.io](ipinfo.io) in browser.
+
+The provided information is the same – **Provider: Amazon**.
+
+### 09. Find the external IP of 42.fr.
+
+**Answer**
+
+```
+163.172.250.11
+163.172.250.12
+163.172.250.13
+```
+
+_Explanation_
+
+`nslookup 42.fr` and `host 42.fr` can provide this information to us.
+
