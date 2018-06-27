@@ -189,3 +189,68 @@ _Explanation_
 
 `nslookup 42.fr` and `host 42.fr` can provide this information to us.
 
+### 10. Identify the network devices between your computer and the slash16.org domain.
+
+**Answer**
+
+`traceroute slash16.org`
+
+_Explanation_
+
+`man traceroute`:
+
+> traceroute — print the route packets take to network host.
+
+### 11. Use the output of the previous command to find the name and IP address of the device that makes the link between you (local network) and the outside world.
+
+### 12. Check that the server with the 10.51.1.253 IP address is reachable from your computer.
+
+**Answer**
+
+`ping 10.51.1.253`
+
+### 13. Figure out the server type.
+
+**Answer**
+
+It is DNS server.
+
+_Explanation_
+
+At the fifth question we found out that the IP address `10.51.1.253` point to DNS server.
+
+Also the following entry in /etc/resolv.conf file can additionally proof this information:
+
+```
+nameserver 10.51.1.253
+```
+
+### 14. Use the Reverse DNS to find out the name of the server linked to the 10.51.1.81 IP address.
+
+**Answer**
+
+`ldap-proxy.42.fr`
+
+_Explanation_
+
+We can use `host 10.51.1.81` to find out this information. Result of execution:
+
+```
+81.1.51.10.in-addr.arpa domain name pointer ldap-proxy.42.fr.
+```
+
+### 15. What file contains the local DNS entries?
+
+**Answer**
+
+`/etc/hosts`
+
+### 16. Make the intra.42.fr address reroute to 46.19.122.85.
+
+**Answer**
+
+I need to add the following line to /etc/hosts file:
+
+```
+46.19.122.85 intra.42.fr
+```
