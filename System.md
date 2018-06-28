@@ -277,6 +277,12 @@ iptables -A INPUT -s 10.0.0.0/8 -j ACCEPT
 iptables -A OUTPUT -d 10.0.0.0/8 -j ACCEPT
 ```
 
+_Explanation_
+
+`man iptables`:
+
+> `-A`, `--append chain rule-specification` — Append one or more rules to the end of the selected chain. When the source and/or destination names resolve to more than one address, a rule will be added for each possible address combination.
+
 ### 19. With the previous command, forbid all others.
 
 **Answer**
