@@ -157,3 +157,93 @@ _Explanation_
 
 ### 15. Find the command that kills the background command’s process.
 
+**Answer**
+
+`pkill tail`
+
+_Explanation_
+
+The `pkill` command allows to kill a program by specifying the full name or partial name.
+
+**Alternative answer**
+
+`kill %<job number>`
+
+_Explanation_
+
+Instead of `<job number>` we need to place job number of process, which we want to kill.
+
+**Alternative answer**
+
+`kill <PID>`
+
+_Explanation_
+
+[How do I run a Unix process in the background?](https://kb.iu.edu/d/afnz):
+>You can kill a background process by entering:
+>```
+>kill PID
+>```
+>Replace PID with the process ID of the job. If that fails, enter the following:
+>```
+>kill -KILL PID
+>```
+
+[kill(1) - Linux man page](https://linux.die.net/man/1/kill):
+>The command kill sends the specified signal to the specified process or process group. If no signal is specified, the TERM signal is sent. The TERM signal will kill processes which do not catch this signal. For other processes, it may be necessary to use the KILL (9) signal, since this signal cannot be caught.
+
+If we want to do it this way, first of all we need to know PID of process. `jobs -l` will help us.
+
+[Linux 2.6 - man page for jobs (linux section 1)](https://www.unix.com/man-page/linux/1/jobs/):
+
+>`jobs` — display status of jobs in the current session.
+
+>`-l` — Provide more information about each job listed. This information shall include the job number, current job, process group ID, state, and the command that formed the job.
+
+### 16. Find the service which makes it possible to run specific tasks following a regular schedule.
+
+**Answer**
+
+`cron`
+
+_Explanation_
+
+`man cron`:
+
+> `cron` — daemon to execute scheduled commands.
+
+### 17. Find the command which gives the list of firewall rules.
+
+**Answer**
+
+`iptables -L`
+
+_Note_
+
+You must be root to run this command.
+
+_Explanation_
+
+[iptables(8) - Linux man page](https://linux.die.net/man/8/iptables):
+
+> `iptables` — administration tool for IPv4 packet filtering and NAT.
+
+> `-L`, `--list [chain]` — List all rules in the selected chain. If no chain is selected, all chains are listed.
+
+### 18. With the previous command, authorize only IP addresses from 10.0.0.0/8 to connect to your system.
+
+**Answer**
+
+```
+iptables -A INPUT -s 10.0.0.0/8 -j ACCEPT
+iptables -A OUTPUT -d 10.0.0.0/8 -j ACCEPT
+```
+
+### 19. With the previous command, forbid all others.
+
+**Answer**
+
+```
+iptables -P INPUT DROP
+iptables -P OUTPUT DROP
+```
