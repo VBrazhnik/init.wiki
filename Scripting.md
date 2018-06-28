@@ -35,11 +35,21 @@ _How to write bash script_
 
 IFS=':'
 
-while read -r username password uid gid comment home_directory shell
+while read username password uid gid comment home_directory shell
 do
-    echo "$username $uid $home_directory"
+    echo "$username:$uid:$home_directory"
 done < /etc/passwd
 ```
+
+_Explanation_
+
+[read Man Page - Bash](https://ss64.com/bash/read.html):
+
+>One line is read from the standard input, and the first word is assigned to the first name, the second word to the second name, and so on, with leftover words and their intervening separators assigned to the last name.
+
+>If there are fewer words read from the standard input than names, the remaining names are assigned empty values.
+
+>The characters in the value of the `IFS` variable are used to split the line into words.
 
 **Alternative answer**
 
@@ -47,8 +57,14 @@ done < /etc/passwd
 #!/bin/bash
 # Write a script which displays only the login, UID and Path
 
-awk -F: '{print $1 " " $3 " " $6}' /etc/passwd
+awk -F: '{print $1 ":" $3 ":" $6}' /etc/passwd
 ```
+
+_Explanation_
+
+`man awk`:
+
+> `-F fs`, `--field-separator fs` — Use fs for the input field separator (the value of the FS predefined variable).
 
 ### 2. Write a script which updates all the package sources, then all the packages, and then logs everything in a file named /var/log/update_script.log. Create a scheduled task for this script, once per week at 4 AM.
 
