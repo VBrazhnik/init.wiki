@@ -8,7 +8,7 @@
 
 **Answer**
 
-`hostname <new_name>`
+`hostname new_name`
 
 _Explanation_
 
@@ -102,9 +102,58 @@ _Explanation_
 
 `man df`:
 
-> df — report file system disk space usage.
+> `df` — report file system disk space usage.
 
 > `-h`, `--human-readable` — Print sizes in powers of 1024 (e.g., 1023M).
 
 > `--total` — Elide all entries insignificant to available space, and produce a grand total.
+
+### 12. Figure out the exact size of each folder of /var
+
+**Answer**
+
+`du -sh /var/*`
+
+_Explanation_
+
+> `du` — estimate file space usage.
+
+> Summarize disk usage of each FILE, recursively for directories.
+
+> `-s`, `--summarize` — Display only a total for each argument.
+
+> `-h`, `--human-readable` — Print sizes in human readable format (e.g., 1K 234M 2G).
+
+**Alternative answers**
+
+`du -hd0 /var/*`
+
+`du -h --max-depth=0 /var/*`
+
+_Explanation_
+
+> `-d`, `--max-depth=N` — Print the total for a directory (or file, with `--all`) only if it is N or fewer levels below the command line argument; `--max-depth=0` is the same as `--summarize`.
+
+### 13. Name the command that find currently running processes.
+
+**Answer**
+
+`ps aux`
+
+### 14. Run the ‘tail -f /var/log/syslog‘ command in background.
+
+**Answer**
+
+`tail -f /var/log/syslog &`
+
+_Explanation_
+
+[Running Bash Commands in the Background the Right Way [Linux]](https://www.maketecheasier.com/run-bash-commands-background-linux/):
+>If you want to push a command into the background, using & at the end is an easy way to do that. It comes with a catch, though. Using & doesn’t disconnect the command away from you; it just pushes it in the background so you can continue using a terminal.
+>```
+>command &
+>```
+>When the terminal session is closed, the command ends. Using & is good if you need to push something off for a bit, but don’t expect it to continue forever.
+
+### 15. Find the command that kills the background command’s process.
 
