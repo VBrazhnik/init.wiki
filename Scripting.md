@@ -27,7 +27,19 @@ _How to write bash script_
 
 >The second line is a comment. Everything that appears after a "#" symbol is ignored by bash. 
 
+**Answer**
 
+```
+#!/bin/bash
+# Write a script which displays only the login, UID and Path
+
+IFS=':'
+
+while read -r username password uid gid comment home_directory shell
+do
+    echo "$username $uid $home_directory"
+done < /etc/passwd
+```
 
 ### 2. Write a script which updates all the package sources, then all the packages, and then logs everything in a file named /var/log/update_script.log. Create a scheduled task for this script, once per week at 4 AM.
 
