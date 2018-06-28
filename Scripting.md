@@ -68,21 +68,39 @@ _Explanation_
 
 ### 2. Write a script which updates all the package sources, then all the packages, and then logs everything in a file named /var/log/update_script.log. Create a scheduled task for this script, once per week at 4 AM.
 
-```
+**Answer**
+
+```bash
 #!/bin/bash
 # Write a script which updates all the package sources, then all the packages, and then logs everything in a file named /var/log/update_script.log
 # Path of script file is /root/update.sh
-# To schedule this task add entry '0 4 * * 1 /root/update.sh' in cron file. To do it you need to execute command crontab -e
 
 LOG_FILE=/var/log/update_script.log
 
 apt-get update >> $LOG_FILE
 apt-get upgrade >> $LOG_FILE
+
+# To schedule this task add entry '0 4 * * 1 /root/update.sh' in crontab file.
+# To do it you need to execute command crontab -e
 ```
+
+_Useful link_
+
+[crontab.guru](https://crontab.guru/)
 
 ### 3. Write a script which displays the list of files from the folder given as parameter, sorted by size.
 
+**Answer**
 
+```bash
+#!/bin/bash
+# List of files, sorted by size
+
+if [ -d $1 ]
+then
+    ls -lS $1
+fi
+```
 
 ### 4. Write a script which monitors the modifications made to the /etc/crontab file and sends an e-mail to root if the file is modified. Create a scheduled task to run this script everyday at midnight.
 
