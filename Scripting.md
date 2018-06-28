@@ -99,6 +99,8 @@ _Useful link_
 if [ -d $1 ]
 then
     ls -lS $1
+else
+    echo "Path doesn't point to the existing directory"
 fi
 ```
 
@@ -108,4 +110,11 @@ fi
 
 ### 5. Write a script which displays 42.
 
+**Answer**
 
+```bash
+#!/bin/bash
+# Write a script which displays 42
+
+echo -n '42'
+```
