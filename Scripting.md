@@ -16,7 +16,7 @@ _How to write bash script_
 
 [Writing Your First Script And Getting It To Work](http://linuxcommand.org/lc3_wss0010.php):
 
->```
+>```bash
 >#!/bin/bash
 ># My first script
 >
@@ -29,7 +29,7 @@ _How to write bash script_
 
 **Answer**
 
-```
+```bash
 #!/bin/bash
 # Write a script which displays only the login, UID and Path
 
@@ -39,6 +39,15 @@ while read -r username password uid gid comment home_directory shell
 do
     echo "$username $uid $home_directory"
 done < /etc/passwd
+```
+
+**Alternative answer**
+
+```bash
+#!/bin/bash
+# Write a script which displays only the login, UID and Path
+
+awk -F: '{print $1 " " $3 " " $6}' /etc/passwd
 ```
 
 ### 2. Write a script which updates all the package sources, then all the packages, and then logs everything in a file named /var/log/update_script.log. Create a scheduled task for this script, once per week at 4 AM.
