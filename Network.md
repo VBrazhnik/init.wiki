@@ -118,6 +118,14 @@ We need to get IP address only, so we also use these commands:
 
 `/etc/resolv.conf`
 
+_Explanation_
+
+`man resolv.conf`:
+
+>`resolv.conf` — resolver configuration file.
+
+>The resolver is a set of routines in the C library that provide access to the Internet Domain Name System (DNS). The resolver configuration file contains information that is read by the resolver routines the first time they are invoked by a process. The file is designed to be human readable and contains a list of keywords with values that provide various types of resolver information.
+
 ### 07. Query an external DNS server on the slash16.org domain name (ie. : google 8.8.8.8).
 
 **Answer**
