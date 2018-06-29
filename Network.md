@@ -179,7 +179,7 @@ Address: 52.84.197.10
 
 We can use `whois 52.84.197.41` in Terminal to find out the provider by IP address.
 
-And also we can use online service [ipinfo.io](ipinfo.io) in browser.
+And also we can use online service [ipinfo.io](https://ipinfo.io/) in browser.
 
 The provided information is the same – **Provider: Amazon**.
 
