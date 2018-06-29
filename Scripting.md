@@ -106,7 +106,25 @@ fi
 
 ### 4. Write a script which monitors the modifications made to the /etc/crontab file and sends an e-mail to root if the file is modified. Create a scheduled task to run this script everyday at midnight.
 
+```
+#!/bin/bash
+# Check /etc/crontab file
+# The path to this file must be /root/check.sh
 
+if [ -e /root/hash.md5 ]
+then
+    if ! md5sum -c /root/hash.md5
+    then
+	echo "Hash sum didn't match with previous value" | mail -s "Didn't match" root
+	md5sum /etc/crontab > /root/hash.md5
+    fi
+else
+    md5sum /etc/crontab > /root/hash.md5
+fi
+
+# To schedule this task add entry '@midnight /root/check.sh' in crontab
+
+```
 
 ### 5. Write a script which displays 42.
 
