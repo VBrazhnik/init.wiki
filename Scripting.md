@@ -72,7 +72,7 @@ _Explanation_
 #!/bin/bash
 # Write a script which displays only the login, UID and Path
 
-cat /etc/passwd | cut -s -d':' -f1 -f3 -f6
+cat /etc/passwd | cut -s -d':' -f1,3,6
 ```
 
 _Explanation_
