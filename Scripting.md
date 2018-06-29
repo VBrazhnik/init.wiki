@@ -66,6 +66,29 @@ _Explanation_
 
 > `-F fs`, `--field-separator fs` — Use fs for the input field separator (the value of the FS predefined variable).
 
+**Alternative answer**
+
+```bash
+#!/bin/bash
+# Write a script which displays only the login, UID and Path
+
+cat /etc/passwd | cut -s -d':' -f1 -f3 -f6
+```
+
+_Explanation_
+
+`man cut`:
+
+> cut - remove sections from each line of files.
+
+> Print selected parts of lines from each FILE to standard output.
+
+> `-d`, `--delimiter=DELIM` — Use DELIM instead of TAB for field delimiter.
+
+> `-f`, `--fields=LIST` — Select only these fields;  also print any line that contains no delimiter character, unless the `-s` option is specified.
+
+> `-s`, `--only-delimited` — Do not print lines not containing delimiters.
+
 ### 2. Write a script which updates all the package sources, then all the packages, and then logs everything in a file named /var/log/update_script.log. Create a scheduled task for this script, once per week at 4 AM.
 
 **Answer**
