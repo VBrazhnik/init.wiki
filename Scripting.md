@@ -106,7 +106,9 @@ fi
 
 ### 4. Write a script which monitors the modifications made to the /etc/crontab file and sends an e-mail to root if the file is modified. Create a scheduled task to run this script everyday at midnight.
 
-```
+**Answer**
+
+```bash
 #!/bin/bash
 # Check /etc/crontab file
 # The path to this file must be /root/check.sh
@@ -122,9 +124,38 @@ else
     md5sum /etc/crontab > /root/hash.md5
 fi
 
-# To schedule this task add entry '@midnight /root/check.sh' in crontab
-
+# To schedule this task add entry '@midnight /root/check.sh' in crontab file
+# Schedule this task for root user
 ```
+
+_Explanation_
+
+To install the mail command:
+
+`apt-get install mailutils`
+
+[Linux mail command examples – send mails from command line](https://www.binarytides.com/linux-mail-command-examples/):
+
+>To send mail to a local system user just use the username in place of the recipient address
+>```
+>$ mail -s "Hello World" username
+>```
+>You could also append "@hostname" to the username, where the hostname should be the hostname of the current system.
+
+>If the email message is in a file then we can use it directly to send the mail. This is useful when calling the mail command from shell scripts or other programs written in perl or php for example.
+>```
+>$ mail -s "Hello World" user@yourmaildomain.com < /home/user/mailcontent.txt
+>```
+>Or a quick one liner
+>```
+>$ echo "This is the message body" | mail -s "This is the subject" mail@example.com
+>```
+
+`man md5sum`:
+
+>Print or check MD5 (128-bit) checksums.
+
+>`-c`, `--check` — Read MD5 sums from the FILEs and check them.
 
 ### 5. Write a script which displays 42.
 
