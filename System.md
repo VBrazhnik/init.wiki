@@ -283,6 +283,12 @@ _Explanation_
 
 > `-A`, `--append chain rule-specification` — Append one or more rules to the end of the selected chain. When the source and/or destination names resolve to more than one address, a rule will be added for each possible address combination.
 
+> `-j`, `--jump target` – This  specifies  the target of the rule; i.e., what to do if the packet matches it. The target can be a user-defined chain (other than the one this rule is in), one of the special builtin targets which decide the fate of the packet immediately,  or  an extension  (see EXTENSIONS below). If this option is omitted in a rule (and `-g` is not used), then matching the rule will have no effect  on  the packet's fate, but the counters on the rule will be incremented.
+
+> `[!] -s`, `--source address[/mask][,...]` – Source specification. Address can be either a network name, a hostname, a network IP address (with /mask), or a plain IP address. Hostnames will be resolved once only, before the rule is submitted to the kernel. Please note that specifying any name to be resolved with a remote query such as DNS is a really bad idea. The mask can be either an ipv4 network mask (for iptables) or a plain number, specifying the number of 1's at the left side of the network mask. Thus, an iptables mask of 24 is equivalent to 255.255.255.0. A "!" argument before the address specification inverts the sense of the address. The flag `--src` is an alias for this option. Multiple addresses can be specified, but this will expand to multiple rules (when adding with `-A`), or will cause multiple rules to be deleted (with `-D`).
+
+> `[!] -d`, `--destination address[/mask][,...]` – Destination specification. See the description of the `-s`(source) flag for a detailed description of the syntax. The flag `--dst` is an alias for this option.
+
 ### 19. With the previous command, forbid all others.
 
 **Answer**
@@ -291,3 +297,9 @@ _Explanation_
 iptables -P INPUT DROP
 iptables -P OUTPUT DROP
 ```
+
+_Explanation_
+
+`man iptables`:
+
+> `-P`, `--policy chain target` – Set the policy for the built-in (non-user-defined) chain to the given target. The policy target must be either ACCEPT or DROP.
